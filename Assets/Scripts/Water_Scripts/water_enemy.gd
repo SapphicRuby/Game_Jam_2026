@@ -1,13 +1,12 @@
 extends Node2D
 
-var bullet_scene = preload("res://Game_Jam_2026/Assets/Scenes/Water_Scenes/bullet_patern_1.tscn")
+var bullet_pattern1 = preload("res://Game_Jam_2026/Assets/Scenes/Water_Scenes/bullet_patern_1.tscn")
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
 	shoot()
 
 func shoot():
-	var bullet = bullet_scene.instantiate()
+	var bullet = bullet_pattern1.instantiate()
 	
 	var player = get_tree().get_first_node_in_group("player")
 	
