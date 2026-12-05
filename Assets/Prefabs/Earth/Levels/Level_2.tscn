@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://qkmuf5d42isv"]
+
+[ext_resource type="Script" uid="uid://sx6cj7sqaxm4" path="res://Game_Jam_2026/Assets/Scripts/Earth/Levels.gd" id="1_rxj0w"]
+[ext_resource type="PackedScene" uid="uid://dt38tpsh5rn03" path="res://Game_Jam_2026/Assets/Prefabs/Earth/Block.tscn" id="2_vr8b3"]
+
+[node name="Level 2" type="Node2D" unique_id=872318183]
+script = ExtResource("1_rxj0w")
+fixed_blocks = Array[int]([227, 206, 185, 164, 143, 122, 101])
+
+[node name="Block" parent="." unique_id=1255798583 instance=ExtResource("2_vr8b3")]
+position = Vector2(940, 209)
+scale = Vector2(1.625, 3.0950022)

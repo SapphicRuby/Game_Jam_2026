@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://ckrseuqhw6y3o" path="res://Game_Jam_2026/Assets/Scripts/Earth/PlaceBlocks.gd" id="1_knhw0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ywg10"]
-bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0)
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
 
 [node name="PanelContainer" type="PanelContainer" unique_id=1001889727]
 custom_minimum_size = Vector2(32, 32)
