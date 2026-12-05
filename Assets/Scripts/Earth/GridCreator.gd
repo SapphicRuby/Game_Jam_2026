@@ -37,11 +37,14 @@ func _ready() -> void:
 
 func _create_grid() -> void:
 	columns = width
-	for i in width * height:
+	for i: int in width * height:
 		var grid_cell_node := GRID_CELL.instantiate()
 		grid_cell_node.custom_minimum_size = Vector2(cell_width, cell_height)
 		add_child(grid_cell_node.duplicate())
-		
+	for child in get_children():
+		var script: PlaceBlocks = child
+		script.index = child.get_index() - 462
+
 func _remove_grid() -> void:
 	for node in get_children():
 		node.queue_free()

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b4kpnx5xkni8"]
+
+[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://icon.svg" id="1_jshdo"]
+
+[sub_resource type="GDScript" id="GDScript_b4a8k"]
+script/source = "extends Area2D
+
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1iyt"]
+size = Vector2(127, 129)
+
+[node name="Goal" type="Area2D" unique_id=2090133014]
+script = SubResource("GDScript_b4a8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1920214124]
+texture = ExtResource("1_jshdo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1278182205]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_w1iyt")
