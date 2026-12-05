@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bdl23t68178eg"]
+
+[ext_resource type="PackedScene" uid="uid://buevtt2wikqme" path="res://Game_Jam_2026/Assets/Scenes/Water_Scenes/bullet.tscn" id="1_nmtqw"]
+
+[node name="Bullet Patern 1" type="Node2D" unique_id=1779709066]
+
+[node name="Bullet" parent="." unique_id=811381336 instance=ExtResource("1_nmtqw")]
+
+[node name="Bullet2" parent="." unique_id=1814071677 instance=ExtResource("1_nmtqw")]
+position = Vector2(-10, -70)
+
+[node name="Bullet3" parent="." unique_id=840614224 instance=ExtResource("1_nmtqw")]
+position = Vector2(-10, 70)

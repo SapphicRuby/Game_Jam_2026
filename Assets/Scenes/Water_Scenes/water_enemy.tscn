@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://kgtlyierfhfd"]
+
+[ext_resource type="Script" uid="uid://cx3gkwe0nlmet" path="res://Game_Jam_2026/Assets/Scripts/Water_Scripts/water_enemy.gd" id="1_wm57s"]
+[ext_resource type="Texture2D" uid="uid://kc4yrd8ykq3t" path="res://Game_Jam_2026/Assets/Sprites/icon (2).svg" id="2_jdx65"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8o4w"]
+atlas = ExtResource("2_jdx65")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7n1j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8o4w")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Water_enemy" type="Node2D" unique_id=1200879833]
+script = ExtResource("1_wm57s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1833068214]
+sprite_frames = SubResource("SpriteFrames_h7n1j")
+
+[node name="Shoot_Timer" type="Timer" parent="." unique_id=1575309392]
+autostart = true
+
+[connection signal="timeout" from="Shoot_Timer" to="." method="_on_shoot_timer_timeout"]
