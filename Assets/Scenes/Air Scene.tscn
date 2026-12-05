@@ -1,3 +1,24 @@
 [gd_scene format=3 uid="uid://bp7lqh07p4h28"]
 
+[ext_resource type="Script" uid="uid://bw23wnam5l35d" path="res://Game_Jam_2026/Assets/Scripts/PlayerScript.gd" id="1_en0qq"]
+[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="2_fk73n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_evb10"]
+size = Vector2(128, 128)
+
 [node name="Node2D" type="Node2D" unique_id=1915540304]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=630242904]
+motion_mode = 1
+script = ExtResource("1_en0qq")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=319325761]
+position = Vector2(-2, 0)
+texture = ExtResource("2_fk73n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1332482146]
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_evb10")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=389060715]
+position_smoothing_enabled = true
