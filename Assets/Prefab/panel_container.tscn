@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bc58t4rd60sfa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ywg10"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1001889727]
+custom_minimum_size = Vector2(32, 32)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ywg10")
