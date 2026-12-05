@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bp7lqh07p4h28"]
+
+[ext_resource type="Script" uid="uid://bmd1w5lrjukmo" path="res://Game_Jam_2026/Assets/Scripts/Air Scripts/AirSceneScript.gd" id="1_ifuja"]
+[ext_resource type="PackedScene" uid="uid://ls5o466ofqbj" path="res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirEnemy.tscn" id="2_x7hb5"]
+[ext_resource type="PackedScene" uid="uid://brdbml5qraaxq" path="res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirPlayer.tscn" id="3_82dy4"]
+
+[node name="Node2D" type="Node2D" unique_id=1915540304]
+script = ExtResource("1_ifuja")
+AirEnemyScene = ExtResource("2_x7hb5")
+AirPlayerScene = ExtResource("3_82dy4")
+
+[node name="EnemyTimer" type="Timer" parent="." unique_id=626477518]
+
+[connection signal="timeout" from="EnemyTimer" to="." method="_on_enemy_timer_timeout"]

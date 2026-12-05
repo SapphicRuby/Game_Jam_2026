@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ls5o466ofqbj"]
+
+[ext_resource type="Script" uid="uid://coq4xrjc0heyv" path="res://Game_Jam_2026/Assets/Scripts/Air Scripts/AirEnemyScript.gd" id="1_s0n2h"]
+[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="2_coayy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_evb10"]
+radius = 66.15
+
+[node name="RigidBody2D" type="CharacterBody2D" unique_id=1163656438]
+script = ExtResource("1_s0n2h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=589894930]
+texture = ExtResource("2_coayy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=380834805]
+shape = SubResource("CircleShape2D_evb10")

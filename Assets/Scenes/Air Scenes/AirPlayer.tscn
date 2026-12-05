@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://brdbml5qraaxq"]
+
+[ext_resource type="Script" uid="uid://bw23wnam5l35d" path="res://Game_Jam_2026/Assets/Scripts/Air Scripts/AirPlayerScript.gd" id="1_ogoqk"]
+[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="2_dwdon"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4h3k8"]
+radius = 65.85
+
+[node name="Player" type="CharacterBody2D" unique_id=1176241940]
+motion_mode = 1
+script = ExtResource("1_ogoqk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1828820759]
+position = Vector2(-2, 0)
+texture = ExtResource("2_dwdon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=363685077]
+position = Vector2(-2, 0)
+shape = SubResource("CircleShape2D_4h3k8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=596842342]
+zoom = Vector2(0.4, 0.4)
+position_smoothing_enabled = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=570886355]
