@@ -161,7 +161,7 @@ position = Vector2(-408, -97)
 [node name="Water_enemy2" parent="." unique_id=499516892 instance=ExtResource("3_lrpjj")]
 position = Vector2(398, -219)
 
-[node name="Map" type="CanvasLayer" parent="." unique_id=505580045 groups=["map"]]
+[node name="Map" type="CanvasLayer" parent="." unique_id=505580045]
 visible = false
 offset = Vector2(520, 260)
 transform = Transform2D(1, 0, 0, 1, 520, 260)

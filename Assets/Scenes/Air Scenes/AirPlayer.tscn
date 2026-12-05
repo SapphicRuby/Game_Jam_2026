@@ -37,4 +37,6 @@ position = Vector2(-1520, -888)
 [node name="AttackTimer" type="Timer" parent="." unique_id=1777497450]
 wait_time = 2.0
 
+[node name="AttackPoint" type="Marker2D" parent="." unique_id=1352565267]
+
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
