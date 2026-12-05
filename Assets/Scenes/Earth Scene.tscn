@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://jek54rxewq3h"]
+
+[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://icon.svg" id="1_eyjlv"]
+[ext_resource type="Script" uid="uid://ch70fc811vo0o" path="res://Game_Jam_2026/Assets/Scenes/character_body_2d.gd" id="2_b4a8k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ywg10"]
+size = Vector2(125.490204, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbst0"]
+size = Vector2(1150, 56)
+
+[node name="EarthScene" type="Node2D" unique_id=1077134910]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1799783972]
+position = Vector2(568, 529)
+scale = Vector2(0.3984375, 0.3984375)
+script = ExtResource("2_b4a8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=999507564]
+texture = ExtResource("1_eyjlv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=157493059]
+position = Vector2(0, -1.2548828)
+shape = SubResource("RectangleShape2D_ywg10")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1596073920]
+position = Vector2(575, 624)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=620922201]
+shape = SubResource("RectangleShape2D_fbst0")
