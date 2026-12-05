@@ -41,3 +41,18 @@ func _on_enemy_timer_timeout() -> void:
 func _on_enemy_timer_timer_timeout() -> void:
 	$EnemyTimer.start(randf_range(0.7, 1.2))
 	#print("TimerTimer has ended")
+	
+	
+	
+	#Need to add soon:
+	#Multiple "levels" to the attack you get, ending in being able to break a door
+	#Enemy health being affected by the attacks
+	#Killing enemies when health reaches 0
+	#Player health
+	#EXP system, get some from killing enemies, then level up attack
+	#Need background for level, general sprites for everything
+	#You 2 seem smart enough to figure something out
+	
+	
+	
+	
