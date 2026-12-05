@@ -6,20 +6,28 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_4h3k8"]
 radius = 65.85
 
+[sub_resource type="Curve2D" id="Curve2D_evb10"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1520, -888, 0, 0, 0, 0, 1520, -888, 0, 0, 0, 0, 1520, 888, 0, 0, 0, 0, -1520, 888, 0, 0, 0, 0, -1520, -888)
+}
+point_count = 5
+
 [node name="Player" type="CharacterBody2D" unique_id=1176241940]
 motion_mode = 1
 script = ExtResource("1_ogoqk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1828820759]
-position = Vector2(-2, 0)
 texture = ExtResource("2_dwdon")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=363685077]
-position = Vector2(-2, 0)
 shape = SubResource("CircleShape2D_4h3k8")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=596842342]
 zoom = Vector2(0.4, 0.4)
 position_smoothing_enabled = true
 
-[node name="Node2D" type="Node2D" parent="." unique_id=570886355]
+[node name="Path2D" type="Path2D" parent="." unique_id=1241341352]
+curve = SubResource("Curve2D_evb10")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=198938541]
+position = Vector2(-1520, -888)
