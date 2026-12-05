@@ -2,12 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="1_bdyfm"]
 [ext_resource type="Script" uid="uid://b2rufdtiibhiw" path="res://Game_Jam_2026/Assets/Scripts/Air Scripts/AirPlayerAttack.gd" id="1_xdf10"]
+[ext_resource type="PackedScene" uid="uid://ls5o466ofqbj" path="res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirEnemy.tscn" id="2_us3ek"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_evb10"]
 size = Vector2(130, 130)
 
-[node name="Area2D" type="Area2D" unique_id=1100851661]
+[node name="Area2D" type="Area2D" unique_id=1100851661 groups=["Attacks"]]
+collision_mask = 2
 script = ExtResource("1_xdf10")
+Enemy = ExtResource("2_us3ek")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=962372910]
 position = Vector2(65, 0)
@@ -16,3 +19,5 @@ shape = SubResource("RectangleShape2D_evb10")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1854600282]
 position = Vector2(65, 0)
 texture = ExtResource("1_bdyfm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
