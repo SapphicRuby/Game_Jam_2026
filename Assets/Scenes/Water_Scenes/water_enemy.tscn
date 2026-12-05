@@ -27,4 +27,6 @@ sprite_frames = SubResource("SpriteFrames_h7n1j")
 [node name="Shoot_Timer" type="Timer" parent="." unique_id=1575309392]
 autostart = true
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=453685458]
+
 [connection signal="timeout" from="Shoot_Timer" to="." method="_on_shoot_timer_timeout"]

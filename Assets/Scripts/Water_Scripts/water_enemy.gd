@@ -2,8 +2,18 @@ extends Node2D
 
 var bullet_pattern1 = preload("res://Game_Jam_2026/Assets/Scenes/Water_Scenes/bullet_patern_1.tscn")
 
+var shooting_distance = 500
+var can_shoot = true
+
 func _ready():
-	shoot()
+	$VisibleOnScreenNotifier2D.screen_entered.connect(_on_screen_entered)
+	$VisibleOnScreenNotifier2D.screen_exited.connect(_on_screen_exited)
+
+func _on_screen_entered():
+	can_shoot = true
+
+func _on_screen_exited():
+	can_shoot = false
 
 func shoot():
 	var bullet = bullet_pattern1.instantiate()
@@ -20,4 +30,5 @@ func shoot():
 
 
 func _on_shoot_timer_timeout():
-	shoot()
+	if can_shoot == true:
+		shoot()
