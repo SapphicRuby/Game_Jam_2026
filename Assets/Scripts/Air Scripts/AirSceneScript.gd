@@ -29,7 +29,7 @@ func _on_enemy_timer_timeout() -> void:
 	#print("Timer has ended")
 	var rng = RandomNumberGenerator.new()
 	rng.randomize()
-	$Player/Path2D/PathFollow2D.progress = rng.randf_range(0, 9376)
+	$Player/Path2D/PathFollow2D.progress = rng.randf_range(0, 9632)
 	var enemyInstance = enemy.instantiate()
 	enemyInstance.global_position = $Player/Path2D/PathFollow2D.global_position
 	add_child(enemyInstance)

@@ -2,13 +2,12 @@ extends CharacterBody2D
 
 #Speed variable, an INT
 @export var speed = 400
-var minDistance = 75
-var maxDistance = 75
-var PlayerCursor = find_child("PlayerCursor")
+@export var attack: PackedScene
+var mousePosition : Vector2
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$AttackTimer.start()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -25,3 +24,8 @@ func get_input():
 func _physics_process(delta):
 	get_input()
 	move_and_slide()
+
+
+func _on_attack_timer_timeout() -> void:
+	var attackInstance = attack.instantiate()
+	$AttackTimer.start()
