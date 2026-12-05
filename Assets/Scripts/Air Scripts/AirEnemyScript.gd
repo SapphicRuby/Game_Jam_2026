@@ -12,6 +12,7 @@ func _process(delta: float) -> void:
 
 func _look_at_player():
 	direction = position.direction_to(get_parent().get_node("Player").position)
+	#print(str(direction))
 	
 
 

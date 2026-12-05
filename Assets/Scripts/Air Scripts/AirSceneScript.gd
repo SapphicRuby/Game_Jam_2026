@@ -1,22 +1,43 @@
 extends Node2D
 
-@export var AirEnemyScene: PackedScene
-@export var AirPlayerScene: PackedScene
+var enemy = preload("res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirEnemy.tscn")
+var player = preload("res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirPlayer.tscn")
+var randomNum = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$EnemyTimer.start()
-	var Player = AirPlayerScene.instantiate()
-	Player.position = Vector2(0,10)
-	add_child(Player)
+	_enemy_timer_randomiser()
+	var playerInstance = player.instantiate()
+	playerInstance.position = Vector2(0,10)
+	add_child(playerInstance)
+	randomNum = randi_range(1,3)
+	randomize()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
-
+func _enemy_timer_randomiser():
+	if randomNum == 1:
+		$EnemyTimerTimer.start(randf_range(0.1,0.7))
+	else:
+		$EnemyTimer.start(randf_range(0.7, 1.2))
+	
+	
 func _on_enemy_timer_timeout() -> void:
-	var enemy = AirEnemyScene.instantiate()
-	enemy.position = Vector2(0,0)
-	add_child(enemy)
+	#print("Timer has ended")
+	var rng = RandomNumberGenerator.new()
+	rng.randomize()
+	$Player/Path2D/PathFollow2D.progress = rng.randf_range(0, 9376)
+	var enemyInstance = enemy.instantiate()
+	enemyInstance.global_position = $Player/Path2D/PathFollow2D.global_position
+	add_child(enemyInstance)
+	randomNum = randi_range(1,3)
+	#print("Random Number is : " + str(randomNum))
+	_enemy_timer_randomiser()
+
+
+func _on_enemy_timer_timer_timeout() -> void:
+	$EnemyTimer.start(randf_range(0.7, 1.2))
+	#print("TimerTimer has ended")
