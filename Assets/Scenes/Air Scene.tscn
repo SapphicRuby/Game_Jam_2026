@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp7lqh07p4h28"]
 
-[ext_resource type="Script" uid="uid://bw23wnam5l35d" path="res://Game_Jam_2026/Assets/Scripts/PlayerScript.gd" id="1_en0qq"]
+[ext_resource type="Script" uid="uid://bw23wnam5l35d" path="res://Game_Jam_2026/Assets/Scripts/AirPlayerScript.gd" id="1_en0qq"]
 [ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="2_fk73n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_evb10"]
