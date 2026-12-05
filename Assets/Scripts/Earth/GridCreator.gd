@@ -22,9 +22,7 @@ extends GridContainer
 		_remove_grid()
 		_create_grid()
 
-var coords: Vector2i
-
-const GRID_CELL = preload("res://Game_Jam_2026/Assets/Prefabs/BlockPlaceGrid.tscn")
+const GRID_CELL = preload("res://Game_Jam_2026/Assets/Prefabs/Earth/BlockPlaceGrid.tscn")
 
 func _ready() -> void:
 	_create_grid()
