@@ -9,6 +9,7 @@ bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0)
 custom_minimum_size = Vector2(32, 32)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ywg10")
 script = ExtResource("1_knhw0")
+block_limit = 5
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
