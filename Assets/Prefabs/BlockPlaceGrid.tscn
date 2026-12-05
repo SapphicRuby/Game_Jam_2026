@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://bc58t4rd60sfa"]
 
+[ext_resource type="Script" uid="uid://ckrseuqhw6y3o" path="res://Game_Jam_2026/Assets/Scripts/Earth/MouseDetection.gd" id="1_i4wao"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ywg10"]
+bg_color = Color(0.19607843, 0.19607843, 0.19607843, 0)
 
 [node name="PanelContainer" type="PanelContainer" unique_id=1001889727]
 custom_minimum_size = Vector2(32, 32)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ywg10")
+script = ExtResource("1_i4wao")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
