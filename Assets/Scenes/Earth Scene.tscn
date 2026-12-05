@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://jek54rxewq3h"]
 
 [ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://icon.svg" id="1_eyjlv"]
-[ext_resource type="Script" uid="uid://ch70fc811vo0o" path="res://Game_Jam_2026/Assets/Scripts/EarthPlayerScript.gd" id="2_b4a8k"]
-[ext_resource type="Script" uid="uid://bnvp6hah5jg1v" path="res://Game_Jam_2026/Assets/Scenes/GridClick.gd" id="3_b4a8k"]
+[ext_resource type="Script" uid="uid://ch70fc811vo0o" path="res://Game_Jam_2026/Assets/Scripts/Earth/PlayerScript.gd" id="2_b4a8k"]
+[ext_resource type="Script" uid="uid://bnvp6hah5jg1v" path="res://Game_Jam_2026/Assets/Scripts/Earth/GridCreator.gd" id="3_b4a8k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywg10"]
 size = Vector2(125.490204, 128)
@@ -40,6 +40,7 @@ offset_left = 11.0
 offset_top = 7.0
 offset_right = 51.0
 offset_bottom = 47.0
+columns = 21
 script = ExtResource("3_b4a8k")
 width = 21
 height = 11

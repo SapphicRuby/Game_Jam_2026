@@ -22,7 +22,9 @@ extends GridContainer
 		_remove_grid()
 		_create_grid()
 
-const GRID_CELL = preload("res://Game_Jam_2026/Assets/Prefab/BlockPlaceGrid.tscn")
+var coords: Vector2i
+
+const GRID_CELL = preload("res://Game_Jam_2026/Assets/Prefabs/BlockPlaceGrid.tscn")
 
 func _ready() -> void:
 	_create_grid()
@@ -37,4 +39,3 @@ func _create_grid() -> void:
 func _remove_grid() -> void:
 	for node in get_children():
 		node.queue_free()
-		
