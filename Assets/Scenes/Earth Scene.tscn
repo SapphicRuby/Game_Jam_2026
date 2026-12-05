@@ -4,8 +4,13 @@
 [ext_resource type="Script" uid="uid://ch70fc811vo0o" path="res://Game_Jam_2026/Assets/Scripts/Earth/PlayerScript.gd" id="2_b4a8k"]
 [ext_resource type="Script" uid="uid://bnvp6hah5jg1v" path="res://Game_Jam_2026/Assets/Scripts/Earth/GridCreator.gd" id="3_b4a8k"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_b4a8k"]
-font_size = 50
+[sub_resource type="GDScript" id="GDScript_b4a8k"]
+script/source = "extends Area2D
+
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1iyt"]
+size = Vector2(127, 129)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ywg10"]
 size = Vector2(125.490204, 128)
@@ -13,14 +18,40 @@ size = Vector2(125.490204, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbst0"]
 size = Vector2(1150, 56)
 
+[sub_resource type="LabelSettings" id="LabelSettings_5ih4n"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_b4a8k"]
+font_size = 50
+
 [node name="EarthScene" type="Node2D" unique_id=1077134910]
 
-[node name="Block Limit" type="Label" parent="." unique_id=1615257047]
-offset_left = 1.0
-offset_top = -1.0
-offset_right = 284.0
-offset_bottom = 68.0
-label_settings = SubResource("LabelSettings_b4a8k")
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1129696981 node_paths=PackedStringArray("prompt", "block_limit_timer", "blocks_left_label")]
+offset_left = 11.0
+offset_top = 7.0
+offset_right = 1141.0
+offset_bottom = 597.0
+columns = 21
+script = ExtResource("3_b4a8k")
+width = 21.0
+height = 11.0
+cell_width = 50
+cell_height = 50
+prompt = NodePath("../Prompt")
+block_limit_timer = NodePath("../Prompt/Block Limit")
+blocks_left_label = NodePath("../Block Limit")
+blocks_limit = 5
+
+[node name="Goal" type="Area2D" parent="." unique_id=452079111]
+position = Vector2(1086, 532)
+script = SubResource("GDScript_b4a8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="Goal" unique_id=927615019]
+texture = ExtResource("1_eyjlv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=57924011]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_w1iyt")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1799783972]
 position = Vector2(568.0001, 547.00006)
@@ -45,19 +76,22 @@ texture = ExtResource("1_eyjlv")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=620922201]
 shape = SubResource("RectangleShape2D_fbst0")
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=1129696981 node_paths=PackedStringArray("blocks_left_label")]
-offset_left = 11.0
-offset_top = 7.0
-offset_right = 1141.0
-offset_bottom = 597.0
-columns = 21
-script = ExtResource("3_b4a8k")
-width = 21.0
-height = 11.0
-cell_width = 50
-cell_height = 50
-blocks_left_label = NodePath("../Block Limit")
-blocks_limit = 5
+[node name="Prompt" type="Label" parent="." unique_id=693234901]
+offset_left = 315.0
+offset_top = 242.0
+offset_right = 876.0
+offset_bottom = 311.0
+label_settings = SubResource("LabelSettings_5ih4n")
+
+[node name="Block Limit" type="Timer" parent="Prompt" unique_id=1419451575]
+one_shot = true
+
+[node name="Block Limit" type="Label" parent="." unique_id=1615257047]
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 284.0
+offset_bottom = 68.0
+label_settings = SubResource("LabelSettings_b4a8k")
 
 [connection signal="gui_input" from="GridContainer/PanelContainer" to="GridContainer/PanelContainer" method="_on_gui_input"]
 [connection signal="mouse_entered" from="GridContainer/PanelContainer" to="GridContainer/PanelContainer" method="_on_mouse_entered"]
@@ -752,3 +786,5 @@ blocks_limit = 5
 [connection signal="gui_input" from="GridContainer/@PanelContainer@181266" to="GridContainer/@PanelContainer@181266" method="_on_gui_input"]
 [connection signal="mouse_entered" from="GridContainer/@PanelContainer@181266" to="GridContainer/@PanelContainer@181266" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="GridContainer/@PanelContainer@181266" to="GridContainer/@PanelContainer@181266" method="_on_mouse_exited"]
+[connection signal="body_entered" from="Goal" to="Player" method="_on_goal_body_entered"]
+[connection signal="timeout" from="Prompt/Block Limit" to="GridContainer" method="_on_block_limit_timeout"]

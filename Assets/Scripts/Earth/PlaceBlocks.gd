@@ -26,6 +26,7 @@ func _on_gui_input(event: InputEvent) -> void:
 					add_child(box)
 					box.position = Vector2(-204, -224)
 					grid._change_limit_label(-1)
+				else: grid._block_limit_reached()
 	elif event.button_index == MOUSE_BUTTON_RIGHT:
 		if event.pressed:
 			if box != null: 
