@@ -10,7 +10,7 @@ func _ready() -> void:
 	playerInstance = player.instantiate()
 	playerInstance.position = Vector2(0,10)
 	add_child(playerInstance)
-	randomNum = randi_range(1,3)
+	randomNum = randi_range(1,2)
 	randomize()
 
 
@@ -19,10 +19,12 @@ func _process(delta: float) -> void:
 	pass
 
 func _enemy_timer_randomiser():
-	if randomNum == 1:
+	if randomNum == 1 and playerInstance.currentattackLevel < 4:
 		$EnemyTimerTimer.start(randf_range(0.1,0.7))
-	else:
+	elif randomNum == 2 and playerInstance.currentattackLevel < 5:
 		$EnemyTimer.start(randf_range(0.7, 1.2))
+	else:
+		$EnemyTimer.start(randf_range(0.5,0.9))
 	
 	
 func _on_enemy_timer_timeout() -> void:
@@ -50,10 +52,9 @@ func _on_enemy_health_depleted():
 	
 	
 	#Need to add soon:
-	#Multiple "levels" to the attack you get, ending in being able to break a door
+	#Multiple "levels" to the attack you get, ending in being able to break a door?
 	#Player health
-	#EXP system, get some from killing enemies, then level up attack
-	#Need background for level, general sprites for everything
+	#EXP system, then level up attack
 	#You 2 seem smart enough to figure something out
 	
 	

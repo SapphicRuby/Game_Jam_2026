@@ -12,7 +12,7 @@ _data = {
 }
 point_count = 5
 
-[node name="Player" type="CharacterBody2D" unique_id=1176241940]
+[node name="Player" type="CharacterBody2D" unique_id=1176241940 groups=["Player"]]
 motion_mode = 1
 script = ExtResource("1_ogoqk")
 
@@ -39,7 +39,10 @@ wait_time = 2.0
 wait_time = 0.5
 one_shot = true
 
+[node name="IFrames" type="Timer" parent="." unique_id=156593705]
+
 [node name="AttackPoint" type="Marker2D" parent="." unique_id=1352565267]
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="AttackRuntimeTimer" to="." method="_on_attack_runtime_timer_timeout"]
+[connection signal="timeout" from="IFrames" to="." method="_on_i_frames_timeout"]
