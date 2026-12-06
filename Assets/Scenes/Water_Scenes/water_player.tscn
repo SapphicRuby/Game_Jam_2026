@@ -1,25 +1,10 @@
 [gd_scene format=3 uid="uid://celj42ss2gg0e"]
 
 [ext_resource type="Script" uid="uid://ba62nm7jce1je" path="res://Game_Jam_2026/Assets/Scripts/Water_Scripts/water_player.gd" id="1_opc4t"]
-[ext_resource type="Texture2D" uid="uid://kc4yrd8ykq3t" path="res://Game_Jam_2026/Assets/Sprites/icon (2).svg" id="2_ksa3h"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ph7b1"]
-atlas = ExtResource("2_ksa3h")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_h7n1j"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ph7b1")
-}],
-"loop": 1,
-"name": &"Idle",
-"speed": 5.0
-}]
+[ext_resource type="Texture2D" uid="uid://f4ion1arvhdo" path="res://Game_Jam_2026/Assets/Sprites/Water_Player.png" id="2_opc4t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7n1j"]
-size = Vector2(133, 131.5)
+size = Vector2(133, 89.55224)
 
 [node name="Water_Player" type="CharacterBody2D" unique_id=276119419 groups=["player"]]
 z_index = 5
@@ -27,10 +12,10 @@ scale = Vector2(0.335, 0.335)
 collision_layer = 2
 script = ExtResource("1_opc4t")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1892849739]
-rotation = 1.5707964
-sprite_frames = SubResource("SpriteFrames_h7n1j")
-animation = &"Idle"
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=248342023]
 shape = SubResource("RectangleShape2D_h7n1j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=620290754]
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("2_opc4t")

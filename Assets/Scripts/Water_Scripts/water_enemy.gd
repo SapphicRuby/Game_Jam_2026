@@ -3,7 +3,7 @@ extends Node2D
 var bullet_pattern1 = preload("res://Game_Jam_2026/Assets/Scenes/Water_Scenes/bullet_patern_1.tscn")
 
 var shooting_distance = 500
-var can_shoot = true
+var can_shoot = false
 
 func _ready():
 	$VisibleOnScreenNotifier2D.screen_entered.connect(_on_screen_entered)

@@ -91,10 +91,23 @@ position = Vector2(-408, -97)
 [node name="Water_enemy2" parent="." unique_id=499516892 instance=ExtResource("3_lrpjj")]
 position = Vector2(398, -219)
 
-[node name="Goal" parent="." unique_id=2090133014 instance=ExtResource("1_lrpjj")]
-position = Vector2(1668, -150)
-scale = Vector2(0.09027734, 0.040444195)
-collision_mask = 2
+[node name="Water_enemy3" parent="." unique_id=1497239182 instance=ExtResource("3_lrpjj")]
+position = Vector2(420, 505)
+
+[node name="Water_enemy4" parent="." unique_id=496065845 instance=ExtResource("3_lrpjj")]
+position = Vector2(-708, 525)
+
+[node name="Water_enemy5" parent="." unique_id=1722593549 instance=ExtResource("3_lrpjj")]
+position = Vector2(1626, 581)
+
+[node name="Water_enemy6" parent="." unique_id=8573345 instance=ExtResource("3_lrpjj")]
+position = Vector2(1738, -562)
+
+[node name="Water_enemy7" parent="." unique_id=729001745 instance=ExtResource("3_lrpjj")]
+position = Vector2(900, -752)
+
+[node name="Water_enemy8" parent="." unique_id=1020307990 instance=ExtResource("3_lrpjj")]
+position = Vector2(-466, -569)
 
 [node name="Map" type="CanvasLayer" parent="." unique_id=505580045 groups=["map"]]
 visible = false
@@ -117,5 +130,10 @@ offset_bottom = 105.0
 scale = Vector2(2, 2)
 pivot_offset = Vector2(64, 64)
 texture = ExtResource("4_ya5id")
+
+[node name="Goal" parent="." unique_id=2090133014 instance=ExtResource("1_lrpjj")]
+position = Vector2(1668, -150)
+scale = Vector2(0.09027734, 0.040444195)
+collision_mask = 2
 
 [connection signal="body_entered" from="Goal" to="Water_Player" method="_on_goal_body_entered"]
