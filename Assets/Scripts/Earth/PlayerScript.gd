@@ -34,7 +34,7 @@ func _on_goal_body_entered(body: Node2D) -> void:
 			level = 2
 			level_node.queue_free()
 			grid.level_scene = load("res://Game_Jam_2026/Assets/Prefabs/Earth/Levels/Level_2.tscn")
-			goal.position = Vector2(1076, 131)
+			goal.position = Vector2(1072, 166)
 			grid.blocks_limit = 3
 			grid.blocks_left = 3
 			tutorial.text = ""
@@ -44,7 +44,7 @@ func _on_goal_body_entered(body: Node2D) -> void:
 			level_node.queue_free()
 			grid.level_scene = load("res://Game_Jam_2026/Assets/Prefabs/Earth/Levels/Level_3.tscn")
 			floor.queue_free()
-			goal.position = Vector2(1009, 210)
+			goal.position = Vector2(1008, 248)
 			grid.blocks_limit = 5
 			grid.blocks_left = 5
 		else: 
