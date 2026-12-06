@@ -28,6 +28,8 @@ font_size = 30
 position = Vector2(1091, 295.99997)
 rotation = 3.1415927
 scale = Vector2(0.32517523, -0.39999992)
+collision_layer = 2
+collision_mask = 2
 
 [node name="Level Placer" type="Node2D" parent="." unique_id=1712207173]
 position = Vector2(3, -1)
@@ -35,6 +37,7 @@ position = Vector2(3, -1)
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1799783972 node_paths=PackedStringArray("grid", "goal", "floor", "tutorial", "sprite")]
 position = Vector2(90, 547)
 scale = Vector2(0.57516944, 0.76517665)
+collision_layer = 3
 script = ExtResource("2_b4a8k")
 grid = NodePath("../GridContainer")
 goal = NodePath("../Goal")
