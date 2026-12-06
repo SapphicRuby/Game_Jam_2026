@@ -7,10 +7,9 @@ extends CharacterBody2D
 @export var goal: Node2D
 @export var floor: Node2D
 @export var tutorial: Label
-@export var transition: Panel
+@export var sprite: Sprite2D
 var level := 1
 var level_node: Node2D
-var transitioning: bool
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -22,6 +21,8 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("Left", "Right")
+	if velocity.x < 0: sprite.flip_h = true
+	elif velocity.x > 0: sprite.flip_h = false
 	if direction:
 		velocity.x = direction * SPEED
 	else:
