@@ -1,7 +1,6 @@
 @tool
 class_name GridCreator
 extends GridContainer
-
 @export var width: float:
 	set(value):
 		width = value
@@ -95,4 +94,10 @@ func _reset_tiles() -> void:
 		for block in level_script.fixed_blocks:
 			if script.index == block: script.is_fixed = true
 		if child.get_child_count() > 0: child.get_child(0).queue_free()
-		
+
+func _on_restart_pressed() -> void:
+	blocks_left = blocks_limit
+	player.position = Vector2(90, 547)
+	blocks_left_label.text = str(blocks_left) + "/" + str(blocks_limit)
+	for child in get_children():
+		if child.get_child_count() > 0: child.get_child(0).queue_free()

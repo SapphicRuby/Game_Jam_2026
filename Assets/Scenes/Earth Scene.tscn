@@ -17,6 +17,11 @@ font_size = 50
 [sub_resource type="LabelSettings" id="LabelSettings_b4a8k"]
 font_size = 50
 
+[sub_resource type="LabelSettings" id="LabelSettings_ywg10"]
+font_size = 30
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1iyt"]
+
 [node name="EarthScene" type="Node2D" unique_id=1077134910]
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1129696981 node_paths=PackedStringArray("prompt", "block_limit_timer", "blocks_left_label", "player")]
@@ -34,7 +39,7 @@ prompt = NodePath("../Prompt")
 block_limit_timer = NodePath("../Prompt/Block Limit")
 blocks_left_label = NodePath("../Block Limit")
 blocks_limit = 5
-player = NodePath("../Player")
+player = NodePath("../Level Placer/Player")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=1596073920]
 position = Vector2(575, 624)
@@ -50,23 +55,25 @@ shape = SubResource("RectangleShape2D_fbst0")
 [node name="Level Placer" type="Node2D" parent="." unique_id=1712207173]
 position = Vector2(3, -1)
 
-[node name="Goal" parent="." unique_id=2090133014 instance=ExtResource("3_5ih4n")]
-position = Vector2(1076, 264)
-
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1799783972 node_paths=PackedStringArray("grid", "goal", "floor")]
-position = Vector2(90, 547)
+[node name="Player" type="CharacterBody2D" parent="Level Placer" unique_id=1799783972 node_paths=PackedStringArray("grid", "goal", "floor", "tutorial", "transition")]
+position = Vector2(87, 548)
 scale = Vector2(0.398, 0.796)
 script = ExtResource("2_b4a8k")
-grid = NodePath("../GridContainer")
-goal = NodePath("../Goal")
-floor = NodePath("../Floor")
+grid = NodePath("../../GridContainer")
+goal = NodePath("../../Goal")
+floor = NodePath("../../Floor")
+tutorial = NodePath("../../Tutorial")
+transition = NodePath("")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=999507564]
+[node name="Sprite2D" type="Sprite2D" parent="Level Placer/Player" unique_id=999507564]
 texture = ExtResource("1_eyjlv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=157493059]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Level Placer/Player" unique_id=157493059]
 position = Vector2(0, -1.2548828)
 shape = SubResource("RectangleShape2D_ywg10")
+
+[node name="Goal" parent="." unique_id=2090133014 instance=ExtResource("3_5ih4n")]
+position = Vector2(1076, 264)
 
 [node name="Prompt" type="Label" parent="." unique_id=693234901]
 offset_left = 315.0
@@ -87,6 +94,33 @@ offset_right = 284.0
 offset_bottom = 68.0
 text = "5/5"
 label_settings = SubResource("LabelSettings_b4a8k")
+
+[node name="Tutorial" type="Label" parent="." unique_id=1928921046]
+offset_left = 3.0
+offset_top = 72.0
+offset_right = 402.0
+offset_bottom = 249.0
+text = "A and D to Move
+W to Jump
+Left Click to Place Block
+Right Click to Remove Block"
+label_settings = SubResource("LabelSettings_ywg10")
+
+[node name="Restart" type="Button" parent="." unique_id=965748333]
+offset_left = 989.0
+offset_top = 19.0
+offset_right = 1064.0
+offset_bottom = 50.0
+scale = Vector2(1.9082015, 1.9628074)
+text = "RESTART"
+
+[node name="Kill Box" type="Area2D" parent="." unique_id=1272862883]
+position = Vector2(586, 794.00006)
+scale = Vector2(98.81204, 13.864873)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kill Box" unique_id=267575869]
+shape = SubResource("RectangleShape2D_w1iyt")
+debug_color = Color(0.8603966, 0, 0.12876451, 0.41960785)
 
 [connection signal="gui_input" from="GridContainer/@PanelContainer@20287" to="GridContainer/@PanelContainer@20287" method="_on_gui_input"]
 [connection signal="mouse_entered" from="GridContainer/@PanelContainer@20287" to="GridContainer/@PanelContainer@20287" method="_on_mouse_entered"]
@@ -781,5 +815,7 @@ label_settings = SubResource("LabelSettings_b4a8k")
 [connection signal="gui_input" from="GridContainer/@PanelContainer@20517" to="GridContainer/@PanelContainer@20517" method="_on_gui_input"]
 [connection signal="mouse_entered" from="GridContainer/@PanelContainer@20517" to="GridContainer/@PanelContainer@20517" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="GridContainer/@PanelContainer@20517" to="GridContainer/@PanelContainer@20517" method="_on_mouse_exited"]
-[connection signal="body_entered" from="Goal" to="Player" method="_on_goal_body_entered"]
+[connection signal="body_entered" from="Goal" to="Level Placer/Player" method="_on_goal_body_entered"]
 [connection signal="timeout" from="Prompt/Block Limit" to="GridContainer" method="_on_block_limit_timeout"]
+[connection signal="pressed" from="Restart" to="GridContainer" method="_on_restart_pressed"]
+[connection signal="body_entered" from="Kill Box" to="Level Placer/Player" method="_on_kill_box_body_entered"]

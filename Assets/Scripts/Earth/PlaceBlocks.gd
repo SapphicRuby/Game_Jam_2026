@@ -16,7 +16,6 @@ func _ready() -> void:
 
 func _on_mouse_entered() -> void:
 	style_box.bg_color = Color("32323280")
-	print(index)
 
 func _on_mouse_exited() -> void:
 	style_box.bg_color = Color("32323200")
