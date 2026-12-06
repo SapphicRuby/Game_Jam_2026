@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://brdbml5qraaxq"]
 
 [ext_resource type="Script" uid="uid://bw23wnam5l35d" path="res://Game_Jam_2026/Assets/Scripts/Air Scripts/AirPlayerScript.gd" id="1_ogoqk"]
-[ext_resource type="PackedScene" uid="uid://15ompj58egfk" path="res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirPlayerAttack.tscn" id="2_4h3k8"]
 [ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="2_dwdon"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4h3k8"]
@@ -16,7 +15,6 @@ point_count = 5
 [node name="Player" type="CharacterBody2D" unique_id=1176241940]
 motion_mode = 1
 script = ExtResource("1_ogoqk")
-attack = ExtResource("2_4h3k8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1828820759]
 texture = ExtResource("2_dwdon")
@@ -37,6 +35,11 @@ position = Vector2(-1520, -888)
 [node name="AttackTimer" type="Timer" parent="." unique_id=1777497450]
 wait_time = 2.0
 
+[node name="AttackRuntimeTimer" type="Timer" parent="." unique_id=877127904]
+wait_time = 0.5
+one_shot = true
+
 [node name="AttackPoint" type="Marker2D" parent="." unique_id=1352565267]
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="AttackRuntimeTimer" to="." method="_on_attack_runtime_timer_timeout"]

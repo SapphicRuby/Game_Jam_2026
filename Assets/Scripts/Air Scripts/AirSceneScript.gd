@@ -3,11 +3,11 @@ extends Node2D
 var enemy = preload("res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirEnemy.tscn")
 var player = preload("res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirPlayer.tscn")
 var randomNum = 0
-
+var playerInstance = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_enemy_timer_randomiser()
-	var playerInstance = player.instantiate()
+	playerInstance = player.instantiate()
 	playerInstance.position = Vector2(0,10)
 	add_child(playerInstance)
 	randomNum = randi_range(1,3)
@@ -32,6 +32,7 @@ func _on_enemy_timer_timeout() -> void:
 	$Player/Path2D/PathFollow2D.progress = rng.randf_range(0, 9632)
 	var enemyInstance = enemy.instantiate()
 	enemyInstance.global_position = $Player/Path2D/PathFollow2D.global_position
+	enemyInstance.healthDepleted.connect(_on_enemy_health_depleted)
 	add_child(enemyInstance)
 	randomNum = randi_range(1,3)
 	#print("Random Number is : " + str(randomNum))
@@ -42,12 +43,14 @@ func _on_enemy_timer_timer_timeout() -> void:
 	$EnemyTimer.start(randf_range(0.7, 1.2))
 	#print("TimerTimer has ended")
 	
+func _on_enemy_health_depleted():
+	playerInstance.EXP += 2
+	print(str(playerInstance.EXP))
+	
 	
 	
 	#Need to add soon:
 	#Multiple "levels" to the attack you get, ending in being able to break a door
-	#Enemy health being affected by the attacks
-	#Killing enemies when health reaches 0
 	#Player health
 	#EXP system, get some from killing enemies, then level up attack
 	#Need background for level, general sprites for everything
