@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cwa2o816kxg34"]
+
+[ext_resource type="Script" uid="uid://d4ddx4pakxygs" path="res://Game_Jam_2026/Assets/Scripts/Fire_Scripts/fire_battle/battle_manager.gd" id="1_gucug"]
+[ext_resource type="Script" uid="uid://i614vufw33nx" path="res://Game_Jam_2026/Assets/Scripts/Fire_Scripts/fire_ui/battle_ui.gd" id="2_smjn4"]
+[ext_resource type="PackedScene" uid="uid://d3m8f6we2d13u" path="res://Game_Jam_2026/Assets/Scenes/Fire_Scenes/fire_ui/battle_hud.tscn" id="3_hedtb"]
+
+[node name="Fire Level" type="Node2D" unique_id=1298639310]
+
+[node name="BattleManager" type="Node2D" parent="." unique_id=901773793]
+process_priority = -1
+script = ExtResource("1_gucug")
+
+[node name="BattleBackground" type="Sprite2D" parent="." unique_id=1926020909]
+
+[node name="EnemyContainer" type="Node2D" parent="." unique_id=13057945]
+position = Vector2(600, 0)
+
+[node name="BattleUI" type="Control" parent="." unique_id=148480354]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_smjn4")
+
+[node name="BattleHUD" parent="." unique_id=1407496497 instance=ExtResource("3_hedtb")]

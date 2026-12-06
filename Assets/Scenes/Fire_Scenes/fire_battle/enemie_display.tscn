@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bbwossbjvunv5"]
+
+[ext_resource type="Script" uid="uid://0ye78p7v5k6b" path="res://Game_Jam_2026/Assets/Scripts/Fire_Scripts/fire_battle/enemie_display.gd" id="1_5t4q3"]
+
+[node name="EnemieDisplay" type="Node2D" unique_id=197213918]
+script = ExtResource("1_5t4q3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=368543688]

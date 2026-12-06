@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d3m8f6we2d13u"]
+
+[ext_resource type="Script" uid="uid://dmei8isvlgj4q" path="res://Game_Jam_2026/Assets/Scripts/Fire_Scripts/fire_ui/battle_hud.gd" id="1_qbmqa"]
+
+[node name="BattleHUD" type="Control" unique_id=1407496497]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qbmqa")
