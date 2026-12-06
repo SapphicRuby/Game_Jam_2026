@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://brdbml5qraaxq"]
 
 [ext_resource type="Script" uid="uid://bw23wnam5l35d" path="res://Game_Jam_2026/Assets/Scripts/Air Scripts/AirPlayerScript.gd" id="1_ogoqk"]
-[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="2_dwdon"]
+[ext_resource type="Texture2D" uid="uid://83gnwnau1cs4" path="res://Game_Jam_2026/Assets/Sprites/Air Player.png" id="2_ogoqk"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_4h3k8"]
-radius = 65.85
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ogoqk"]
+radius = 28.62
+height = 141.71
 
 [sub_resource type="Curve2D" id="Curve2D_evb10"]
 _data = {
@@ -17,13 +18,19 @@ motion_mode = 1
 script = ExtResource("1_ogoqk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1828820759]
-texture = ExtResource("2_dwdon")
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("2_ogoqk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=363685077]
-shape = SubResource("CircleShape2D_4h3k8")
+position = Vector2(0, 3.97)
+shape = SubResource("CapsuleShape2D_ogoqk")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=596842342]
 zoom = Vector2(0.4, 0.4)
+limit_left = -2300
+limit_top = -10000002
+limit_right = 2675
+limit_bottom = 9999998
 position_smoothing_enabled = true
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1241341352]
