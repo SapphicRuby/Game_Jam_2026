@@ -60,3 +60,8 @@ func _on_enemy_health_depleted():
 	
 	
 	
+
+
+func _on_goal_body_entered(body: Node2D) -> void:
+	if body == playerInstance:
+		get_tree().change_scene_to_file("res://Game_Jam_2026/Assets/Scenes/Earth Scene.tscn")

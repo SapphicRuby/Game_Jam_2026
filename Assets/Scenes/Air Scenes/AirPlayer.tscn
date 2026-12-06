@@ -28,9 +28,9 @@ shape = SubResource("CapsuleShape2D_ogoqk")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=596842342]
 zoom = Vector2(0.4, 0.4)
 limit_left = -2300
-limit_top = -10000002
+limit_top = -6000
 limit_right = 2675
-limit_bottom = 9999998
+limit_bottom = 900
 position_smoothing_enabled = true
 
 [node name="Path2D" type="Path2D" parent="." unique_id=1241341352]
