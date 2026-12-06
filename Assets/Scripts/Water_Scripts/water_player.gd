@@ -21,3 +21,8 @@ func _physics_process(delta):
 func _input(event):
 	if event.is_action_pressed("Open Map"):
 		map.visible = !map.visible
+
+func _on_goal_body_entered(body: Node2D) -> void:
+	print(body.name)
+	if body == self:
+		get_tree().change_scene_to_file("res://Game_Jam_2026/Assets/Scenes/Air Scenes/Air Scene.tscn")
