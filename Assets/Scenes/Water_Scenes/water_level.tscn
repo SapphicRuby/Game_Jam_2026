@@ -90,6 +90,24 @@ position = Vector2(-408, -97)
 [node name="Water_enemy2" parent="." unique_id=499516892 instance=ExtResource("3_lrpjj")]
 position = Vector2(398, -219)
 
+[node name="Water_enemy3" parent="." unique_id=1497239182 instance=ExtResource("3_lrpjj")]
+position = Vector2(420, 505)
+
+[node name="Water_enemy4" parent="." unique_id=496065845 instance=ExtResource("3_lrpjj")]
+position = Vector2(-708, 525)
+
+[node name="Water_enemy5" parent="." unique_id=1722593549 instance=ExtResource("3_lrpjj")]
+position = Vector2(1626, 581)
+
+[node name="Water_enemy6" parent="." unique_id=8573345 instance=ExtResource("3_lrpjj")]
+position = Vector2(1738, -562)
+
+[node name="Water_enemy7" parent="." unique_id=729001745 instance=ExtResource("3_lrpjj")]
+position = Vector2(900, -752)
+
+[node name="Water_enemy8" parent="." unique_id=1020307990 instance=ExtResource("3_lrpjj")]
+position = Vector2(-466, -569)
+
 [node name="Map" type="CanvasLayer" parent="." unique_id=505580045 groups=["map"]]
 visible = false
 offset = Vector2(520, 260)
