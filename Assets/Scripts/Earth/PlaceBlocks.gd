@@ -57,4 +57,5 @@ func _can_place() -> bool:
 	if adjacent_tile.is_fixed: return true
 	adjacent_tile = get_parent().get_child(index+grid.columns)
 	if adjacent_tile.has_block: return true
+	if adjacent_tile.is_fixed: return true
 	return false

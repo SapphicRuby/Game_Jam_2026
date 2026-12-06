@@ -86,9 +86,13 @@ func _reset_tiles() -> void:
 	$"../Level Placer".add_child.call_deferred(level)
 	$"../Level Placer".get_child(0)
 	level_script = level as Levels
+	player.level_node = level
 	_set_fixed_blocks()
 	for child in get_children():
 		var script: PlaceBlocks = child
 		script.has_block = false
 		script.is_fixed = false
+		for block in level_script.fixed_blocks:
+			if script.index == block: script.is_fixed = true
 		if child.get_child_count() > 0: child.get_child(0).queue_free()
+		

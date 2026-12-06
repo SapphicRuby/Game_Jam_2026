@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var JUMP_VELOCITY = -400.0
 @export var grid: GridCreator
 @export var goal: Node2D
+@export var floor: Node2D
 var level := 1
 var level_node: Node2D
 
@@ -26,7 +27,6 @@ func _physics_process(delta: float) -> void:
 
 func _on_goal_body_entered(body: Node2D) -> void:
 	if body == self: 
-		print("test")
 		if level == 1:
 			level = 2
 			level_node.queue_free()
@@ -35,5 +35,15 @@ func _on_goal_body_entered(body: Node2D) -> void:
 			goal.position = Vector2(1076, 131)
 			grid.blocks_limit = 3
 			grid.blocks_left = 3
-		else: get_tree().change_scene_to_file("res://Game_Jam_2026/Assets/Scenes/Fire Scene.tscn")
+		elif level == 2:
+			level = 3
+			print(level_node.name)
+			level_node.queue_free()
+			grid.level_scene = load("res://Game_Jam_2026/Assets/Prefabs/Earth/Levels/Level_3.tscn")
+			floor.queue_free()
+			position = Vector2(90, 547)
+			goal.position = Vector2(1009, 210)
+			grid.blocks_limit = 5
+			grid.blocks_left = 5
+		else: get_tree().change_scene_to_file("res://Game_Jam_2026/Assets/Scenes/Fire_Scenes/fire_battle/fire_level.tscn")
 		grid._reset_tiles()

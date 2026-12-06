@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bxid3h0k7n26q"]
+
+[ext_resource type="Script" uid="uid://sx6cj7sqaxm4" path="res://Game_Jam_2026/Assets/Scripts/Earth/Levels.gd" id="1_fh3p2"]
+[ext_resource type="PackedScene" uid="uid://dt38tpsh5rn03" path="res://Game_Jam_2026/Assets/Prefabs/Earth/Block.tscn" id="2_4nf8p"]
+
+[node name="Level 3" type="Node2D" unique_id=1832333161]
+script = ExtResource("1_fh3p2")
+fixed_blocks = Array[int]([168, 169, 170, 171, 172, 173, 174, 175, 176, 156, 178, 179, 180, 181, 182, 183, 231, 232, 233, 234, 235, 246, 247, 248, 249, 250, 251, 121, 122, 123, 124, 125, 104, 83, 62, 100, 79, 58])
+
+[node name="Block" parent="." unique_id=1255798583 instance=ExtResource("2_4nf8p")]
+position = Vector2(0, 602)
+scale = Vector2(2.2548578, 0.4)
+
+[node name="Block2" parent="." unique_id=1164307781 instance=ExtResource("2_4nf8p")]
+position = Vector2(818.99994, 602)
+scale = Vector2(2.686669, 0.4)
+
+[node name="Block3" parent="." unique_id=284080424 instance=ExtResource("2_4nf8p")]
+position = Vector2(22, 442)
+scale = Vector2(6.8799987, 0.4)
+
+[node name="Block4" parent="." unique_id=363323383 instance=ExtResource("2_4nf8p")]
+position = Vector2(1088.9999, 117.99999)
+scale = Vector2(0.4, 1.6800004)
+
+[node name="Block5" parent="." unique_id=1848681720 instance=ExtResource("2_4nf8p")]
+position = Vector2(875, 118)
+scale = Vector2(0.4, 1.6800004)
+
+[node name="Block6" parent="." unique_id=1223130656 instance=ExtResource("2_4nf8p")]
+position = Vector2(927.99994, 276.99997)
+scale = Vector2(1.2800001, 0.4)
