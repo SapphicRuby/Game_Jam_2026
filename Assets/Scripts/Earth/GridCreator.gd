@@ -34,6 +34,7 @@ var level_script: Levels
 const GRID_CELL = preload("res://Game_Jam_2026/Assets/Prefabs/Earth/BlockPlaceGrid.tscn")
 
 func _ready() -> void:
+	print("earth")
 	level = level_scene.instantiate()
 	player.level_node = level
 	$"../Level Placer".add_child.call_deferred(level)
