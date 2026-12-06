@@ -53,7 +53,7 @@ func _create_grid() -> void:
 		add_child(grid_cell_node.duplicate())
 	for child in get_children():
 		var script: PlaceBlocks = child
-		script.index = child.get_index() - 462
+		script.index = child.get_index()
 
 func _remove_grid() -> void:
 	for node in get_children():
@@ -76,9 +76,13 @@ func _block_cant_be_placed() -> void:
 
 func _set_fixed_blocks() -> void:
 	for child in get_children():
-		var script: PlaceBlocks = child
+		var script: PlaceBlocks = child as PlaceBlocks
 		for block in level_script.fixed_blocks:
-			if script.index == block: script.is_fixed = true
+			print(block)
+			print(script.index)
+			if script.index == block: 
+				script.is_fixed = true
+				print(script.index)
 
 func _reset_tiles() -> void:
 	blocks_left_label.text = str(blocks_left) + "/" + str(blocks_limit)
