@@ -1,6 +1,6 @@
 extends Area2D
 
-var damage = 5
+var damage = 10
 var distance = 10
 var enemy = preload("res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirEnemy.tscn")
 var player = preload("res://Game_Jam_2026/Assets/Scenes/Air Scenes/AirPlayer.tscn")
@@ -25,3 +25,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Enemies"):
 		print("An enemy has entered")
 		body.health = body.health - damage
+		print("The enemy has " + str(body.health))
+		print(str(damage))
