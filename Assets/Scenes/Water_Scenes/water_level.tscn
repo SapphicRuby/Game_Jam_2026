@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://crv3q0xbopbix"]
 
+[ext_resource type="PackedScene" uid="uid://b4kpnx5xkni8" path="res://Game_Jam_2026/Assets/Prefabs/Goal.tscn" id="1_lrpjj"]
 [ext_resource type="PackedScene" uid="uid://celj42ss2gg0e" path="res://Game_Jam_2026/Assets/Scenes/Water_Scenes/water_player.tscn" id="2_2gtfd"]
 [ext_resource type="Texture2D" uid="uid://7nt65lp7c60v" path="res://Game_Jam_2026/Assets/Sprites/Water Level Tilemap.png" id="2_ya5id"]
 [ext_resource type="PackedScene" uid="uid://kgtlyierfhfd" path="res://Game_Jam_2026/Assets/Scenes/Water_Scenes/water_enemy.tscn" id="3_lrpjj"]
@@ -111,3 +112,10 @@ offset_bottom = 105.0
 scale = Vector2(2, 2)
 pivot_offset = Vector2(64, 64)
 texture = ExtResource("4_ya5id")
+
+[node name="Goal" parent="." unique_id=2090133014 instance=ExtResource("1_lrpjj")]
+position = Vector2(1668, -150)
+scale = Vector2(0.09027734, 0.040444195)
+collision_mask = 2
+
+[connection signal="body_entered" from="Goal" to="Water_Player" method="_on_goal_body_entered"]
