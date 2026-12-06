@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4kpnx5xkni8"]
 
-[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://icon.svg" id="1_jshdo"]
+[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://Game_Jam_2026/Assets/Sprites/icon.svg" id="1_jshdo"]
+[ext_resource type="Texture2D" uid="uid://bleajlwnnsthx" path="res://Game_Jam_2026/Assets/Sprites/Earth Level Tilemap.png" id="2_xqf44"]
 
 [sub_resource type="GDScript" id="GDScript_b4a8k"]
 script/source = "extends Area2D
@@ -9,6 +10,20 @@ script/source = "extends Area2D
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1iyt"]
 size = Vector2(127, 129)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nhxh8"]
+texture = ExtResource("2_xqf44")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_evb10"]
+sources/0 = SubResource("TileSetAtlasSource_nhxh8")
 
 [node name="Goal" type="Area2D" unique_id=2090133014]
 script = SubResource("GDScript_b4a8k")
@@ -19,3 +34,10 @@ texture = ExtResource("1_jshdo")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1278182205]
 position = Vector2(0.5, -1.5)
 shape = SubResource("RectangleShape2D_w1iyt")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1384022761]
+scale = Vector2(4, 4)
+tile_set = SubResource("TileSet_evb10")
+rendering_quadrant_size = 64
+format = 2
+layer_0/tile_data = PackedInt32Array(65535, 131072, 2, 0, 196608, 2, -1, 131072, 1, -65536, 196608, 1)
