@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buevtt2wikqme"]
 
 [ext_resource type="Script" uid="uid://ckxvjcc87jb07" path="res://Game_Jam_2026/Assets/Scripts/Water_Scripts/water_bullet.gd" id="1_c02mp"]
-[ext_resource type="Texture2D" uid="uid://kc4yrd8ykq3t" path="res://Game_Jam_2026/Assets/Sprites/icon (2).svg" id="2_ypwxr"]
+[ext_resource type="Texture2D" uid="uid://c5ghij8wpgser" path="res://Game_Jam_2026/Assets/Sprites/Water Bullet.png" id="2_c02mp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 6.0827627
@@ -13,8 +13,8 @@ script = ExtResource("1_c02mp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=422165132]
 rotation = 1.5707964
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("2_ypwxr")
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_c02mp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1823883304]
 shape = SubResource("CircleShape2D_h7n1j")
