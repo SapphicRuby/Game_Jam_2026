@@ -6,19 +6,19 @@ const ENEMY_DISPLAY_SCENE = preload(
 )
 
 const BATTLE_BACKGROUND = preload(
-    "res://Game_Jam_2026/Assets/Fire_Assets/fire_backgrounds/Fire_Background.svg"
+    "res://Game_Jam_2026/Assets/Fire_Assets/fire_backgrounds/Fire_Background.png"
 )
 
 const KING_TEXTURE = preload(
-    "res://Game_Jam_2026/Assets/Fire_Assets/fire_characters/King.svg"
+    "res://Game_Jam_2026/Assets/Fire_Assets/fire_characters/King.png"
 )
 
 const GUARD_1_TEXTURE = preload(
-    "res://Game_Jam_2026/Assets/Fire_Assets/fire_characters/King_Guard_1.svg"
+    "res://Game_Jam_2026/Assets/Fire_Assets/fire_characters/Kings_Guard_1.png"
 )
 
 const GUARD_2_TEXTURE = preload(
-    "res://Game_Jam_2026/Assets/Fire_Assets/fire_characters/King_Guard_2.svg"
+    "res://Game_Jam_2026/Assets/Fire_Assets/fire_characters/Kings_Guard_2.png"
 )
 
 @onready var enemy_container: Node2D = $"../EnemyContainer"
