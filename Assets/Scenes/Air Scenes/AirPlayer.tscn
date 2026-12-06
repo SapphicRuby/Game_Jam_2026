@@ -9,7 +9,7 @@ height = 141.71
 
 [sub_resource type="Curve2D" id="Curve2D_evb10"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -1520, -888, 0, 0, 0, 0, 1520, -888, 0, 0, 0, 0, 1520, 888, 0, 0, 0, 0, -1520, 888, 0, 0, 0, 0, -1520, -888)
+"points": PackedVector2Array(0, 0, 0, 0, -1520, 0, 0, 0, 0, 0, -1520, -888, 0, 0, 0, 0, 1520, -888, 0, 0, 0, 0, 1520, 0, 0, 0, 0, 0, 1520, 0)
 }
 point_count = 5
 
@@ -37,7 +37,8 @@ position_smoothing_enabled = true
 curve = SubResource("Curve2D_evb10")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=198938541]
-position = Vector2(-1520, -888)
+position = Vector2(-1520, 0)
+rotation = -1.5707964
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1777497450]
 wait_time = 2.0
