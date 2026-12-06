@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dt38tpsh5rn03"]
 
-[ext_resource type="Texture2D" uid="uid://6pcq5k8llwmy" path="res://icon.svg" id="1_u8v1g"]
+[ext_resource type="Texture2D" uid="uid://bleajlwnnsthx" path="res://Game_Jam_2026/Assets/Sprites/Earth Level Tilemap.png" id="1_u8v1g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1iyt"]
 size = Vector2(128, 128)
@@ -8,9 +8,12 @@ size = Vector2(128, 128)
 [node name="Block" type="StaticBody2D" unique_id=1255798583]
 scale = Vector2(0.4, 0.4)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=503823015]
-position = Vector2(60.000008, 60)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2013591632]
+position = Vector2(60.000008, 60.000008)
+scale = Vector2(8.125, 8.125)
 texture = ExtResource("1_u8v1g")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1227551459]
 position = Vector2(60.000004, 59.999992)
